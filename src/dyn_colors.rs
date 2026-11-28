@@ -68,8 +68,19 @@ impl DynColor for DynColors {
 }
 
 /// An error for when the color can not be parsed from a string at runtime
-#[derive(Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ParseColorError;
+
+impl fmt::Display for ParseColorError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(
+            "invalid color: expected an ANSI color name such as \"red\" or \"bright blue\", \
+             or a hex color such as \"#ff0000\"",
+        )
+    }
+}
+
+impl core::error::Error for ParseColorError {}
 
 fn decode_hex_byte(high: u8, low: u8) -> Result<u8, ParseColorError> {
     Ok((decode_hex_digit(high)? << 4) | decode_hex_digit(low)?)

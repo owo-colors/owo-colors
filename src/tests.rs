@@ -2,7 +2,7 @@ use super::OwoColorize;
 use super::colors::*;
 use crate::Style;
 use crate::colors::css::Lavender;
-use crate::{AnsiColors, DynColors};
+use crate::{AnsiColors, DynColors, ParseColorError};
 
 #[test]
 fn test_fg() {
@@ -125,11 +125,35 @@ fn test_parse_invalid_hex_no_panic() {
         "##12345",
         "# 12345",
     ] {
-        assert!(
-            invalid.parse::<DynColors>().is_err(),
+        assert_eq!(
+            invalid.parse::<DynColors>(),
+            Err(ParseColorError),
             "expected Err for {invalid:?}"
         );
     }
+}
+
+#[test]
+fn test_parse_error_display() {
+    assert_eq!(
+        ParseColorError.to_string(),
+        "invalid color: expected an ANSI color name such as \"red\" or \"bright blue\", \
+         or a hex color such as \"#ff0000\"",
+    );
+}
+
+#[test]
+fn test_parse_error_into_boxed_error() {
+    fn parse(input: &str) -> Result<DynColors, Box<dyn std::error::Error>> {
+        Ok(input.parse::<DynColors>()?)
+    }
+
+    assert_eq!(parse("red").unwrap(), DynColors::Ansi(AnsiColors::Red));
+    let error = parse("not a color").unwrap_err();
+    assert_eq!(
+        error.downcast_ref::<ParseColorError>(),
+        Some(&ParseColorError)
+    );
 }
 
 #[test]

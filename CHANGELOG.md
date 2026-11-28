@@ -3,6 +3,12 @@
 <!-- next-header -->
 ## Unreleased - ReleaseDate
 
+### Added
+
+- `ParseColorError` now implements:
+  - `Display` and `core::error::Error`.
+  - `Clone`, `Copy`, `PartialEq`, and `Eq`.
+
 ## [4.4.1] - 2026-11-27
 
 ### Added
