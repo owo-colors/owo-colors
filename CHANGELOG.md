@@ -3,6 +3,8 @@
 <!-- next-header -->
 ## Unreleased - ReleaseDate
 
+## [4.4.2] - 2026-11-28
+
 ### Added
 
 - `ParseColorError` now implements:
@@ -94,6 +96,7 @@ Fixed applying a background color and a text effect (like underline or italic) a
 - owo-colors now lives under its own organization, https://github.com/owo-colors.
 
 <!-- next-url -->
+[4.4.2]: https://github.com/owo-colors/owo-colors/releases/tag/v4.4.2
 [4.4.1]: https://github.com/owo-colors/owo-colors/releases/tag/v4.4.1
 [4.4.0]: https://github.com/owo-colors/owo-colors/releases/tag/v4.4.0
 [4.3.0]: https://github.com/owo-colors/owo-colors/releases/tag/v4.3.0
