@@ -689,8 +689,8 @@ mod tests {
             //.hidden()
             .strikethrough();
         let s = style.style("TEST");
-        let s2 = format!("{}", &s);
-        println!("{}", &s2);
+        let s2 = format!("{}", s);
+        println!("{}", s2);
         assert_eq!(&s2, "\u{1b}[97;44;1;2;3;4;5;9mTEST\u{1b}[0m");
 
         let prefix = format!("{}", style.prefix_formatter());
@@ -706,8 +706,8 @@ mod tests {
         let style = Style::new().effects(&[Strikethrough, Underline]);
 
         let s = style.style("TEST");
-        let s2 = format!("{}", &s);
-        println!("{}", &s2);
+        let s2 = format!("{}", s);
+        println!("{}", s2);
         assert_eq!(&s2, "\u{1b}[4;9mTEST\u{1b}[0m");
     }
 
@@ -718,8 +718,8 @@ mod tests {
             .on_color(AnsiColors::Black);
 
         let s = style.style("TEST");
-        let s2 = format!("{}", &s);
-        println!("{}", &s2);
+        let s2 = format!("{}", s);
+        println!("{}", s2);
         assert_eq!(&s2, "\u{1b}[37;40mTEST\u{1b}[0m");
     }
 
@@ -728,8 +728,8 @@ mod tests {
         let style = Style::new().truecolor(255, 255, 255).on_truecolor(0, 0, 0);
 
         let s = style.style("TEST");
-        let s2 = format!("{}", &s);
-        println!("{}", &s2);
+        let s2 = format!("{}", s);
+        println!("{}", s2);
         assert_eq!(&s2, "\u{1b}[38;2;255;255;255;48;2;0;0;0mTEST\u{1b}[0m");
     }
 
@@ -739,8 +739,8 @@ mod tests {
 
         let string = String::from("TEST");
         let s = style.style(&string);
-        let s2 = format!("{}", &s);
-        println!("{}", &s2);
+        let s2 = format!("{}", s);
+        println!("{}", s2);
         assert_eq!(&s2, "\u{1b}[38;2;255;255;255;48;2;0;0;0mTEST\u{1b}[0m");
     }
 
@@ -749,8 +749,8 @@ mod tests {
         let style = Style::new().bright_white().on_blue();
 
         let s = "TEST".style(style);
-        let s2 = format!("{}", &s);
-        println!("{}", &s2);
+        let s2 = format!("{}", s);
+        println!("{}", s2);
         assert_eq!(&s2, "\u{1b}[97;44mTEST\u{1b}[0m");
     }
 
@@ -763,7 +763,7 @@ mod tests {
 
         let string = String::from("TEST");
         let s = Style::default().style(&string);
-        let s2 = format!("{}", &s);
+        let s2 = format!("{}", s);
 
         assert_eq!(string, s2)
     }
