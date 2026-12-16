@@ -82,6 +82,22 @@ fn test_parse() {
         "#000000" == DynColors::Rgb(0, 0, 0),
         "#FFFFFF" == DynColors::Rgb(255, 255, 255),
         "#1a2B3c" == DynColors::Rgb(0x1a, 0x2b, 0x3c),
+        "#000" == DynColors::Rgb(0, 0, 0),
+        "#fff" == DynColors::Rgb(255, 255, 255),
+        "#1aB" == DynColors::Rgb(0x11, 0xaa, 0xbb),
+    );
+}
+
+#[test]
+fn test_parse_short_hex_formats_color() {
+    let color = "#3aF".parse::<DynColors>().unwrap();
+    assert_eq!(
+        "test".color(color).to_string(),
+        "\x1b[38;2;51;170;255mtest\x1b[39m"
+    );
+    assert_eq!(
+        "test".on_color(color).to_string(),
+        "\x1b[48;2;51;170;255mtest\x1b[49m"
     );
 }
 
@@ -107,7 +123,10 @@ fn test_parse_invalid_hex_no_panic() {
     for invalid in [
         "",
         "#",
-        "#123",
+        "#12",
+        "#1234",
+        "#12345678",
+        "#aG9",
         "#12345",
         "#1234567",
         "#gggggg",

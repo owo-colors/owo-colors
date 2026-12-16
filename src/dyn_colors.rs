@@ -8,6 +8,9 @@ use core::fmt;
 ///
 /// This can be displayed using [`FgDynColorDisplay`](FgDynColorDisplay) or [`BgDynColorDisplay`](BgDynColorDisplay),
 /// allowing for multiple types of colors to be used at runtime.
+///
+/// Parsing accepts ANSI color names as well as three- and six-digit hex colors
+/// such as `#f00` and `#ff0000`.
 #[allow(missing_docs)]
 #[derive(Copy, Clone, PartialEq, Eq, Debug)]
 pub enum DynColors {
@@ -108,7 +111,11 @@ impl core::str::FromStr for DynColors {
                     decode_hex_byte(g_high, g_low)?,
                     decode_hex_byte(b_high, b_low)?,
                 )),
-                // TODO: 3-digit #rgb isn't supported yet.
+                [r, g, b] => Ok(Self::Rgb(
+                    decode_hex_byte(r, r)?,
+                    decode_hex_byte(g, g)?,
+                    decode_hex_byte(b, b)?,
+                )),
                 _ => Err(ParseColorError),
             }
         } else {
