@@ -3,6 +3,10 @@
 <!-- next-header -->
 ## Unreleased - ReleaseDate
 
+### Added
+
+- `DynColors::from_str` accepts three-digit RGB hex colors such as `#f00`.
+
 ## [4.4.2] - 2026-11-28
 
 ### Added
