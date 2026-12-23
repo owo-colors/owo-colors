@@ -3,6 +3,10 @@
 <!-- next-header -->
 ## Unreleased - ReleaseDate
 
+### Fixed
+
+- `CssColors` no longer omits the CSS named color `cyan` (`#00ffff`).
+
 ## [4.4.2] - 2026-11-28
 
 ### Added

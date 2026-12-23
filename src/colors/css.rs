@@ -102,6 +102,7 @@ css_color_types! {
     CornflowerBlue (100, 149, 237)
     Cornsilk (255, 248, 220)
     Crimson (220, 20, 60)
+    Cyan (0, 255, 255)
     DarkBlue (0, 0, 139)
     DarkCyan (0, 139, 139)
     DarkGoldenRod (184, 134, 11)
